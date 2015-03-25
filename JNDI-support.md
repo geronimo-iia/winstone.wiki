@@ -43,20 +43,23 @@ You can:
 
 ## Datasource Options
 
-| url (REQUIRED) | JDBC URL (jdbc:mysql://db.widgets.com/db) Connection URL to be passed to our JDBC driver. (For backwards compatibility, the property driverName is also recognized.)|
-|  driverClassName (REQUIRED) | JDBC Driver name (eg com.mysql.jdbc.Driver). Fully qualified Java class name of the JDBC driver to be used.|
-|  username | Database username to be passed to our JDBC driver.|
-|  password | Database password to be passed to our JDBC driver.|
-|  maxActive | The maximum number of active instances that can be allocated from this pool at the same time (default is 20). Set to -1 for no limit.|
-|  maxIdle | The maximum number of connections that can sit idle in this pool at the same time (default is 10).|
-|  minIdle | The minimum number of connections that can remain idle in the pool (default is one).|
-|  maxWait | The maximum number of milliseconds that the pool will wait (when there are no available connections) for a connection to be returned before throwing an exception (default is 10000). Set to |1 to wait indefinitely.|
-|  validationQuery | SQL query that can be used by the pool to validate connections before they are returned to the application. If *isValid* is specified as value, then isValid() method of SQL connection is used (note that it is available only in Java 6 drivers). If <strong>isClosed</strong> is specified, then isClosed() method used for a connection validation. Default is none.|
-|  validationTimeOut | The maximum number of milliseconds that system will wait when executing validation query (Default is 1000 ms).|
-|  keepAliveSQL | The sql to execute on keep-alive operations. Default is empty (disabled).|
-|  keepAliveTimeOut | The maximum number of milliseconds that system will wait when executing keep-alive query (Default is 1000 ms).|
-|  keepAlivePeriod | Execute the keepAliveSQL on all unused connection every n minutes. Default is one minute|
-|  killInactivePeriod | Kills excess unused connections every n minutes. Default is disabled (-1);|
+| Name | Description |
+|------|-------------|
+| url (REQUIRED) | JDBC URL (jdbc:mysql://db.widgets.com/db) Connection URL to be passed to our JDBC driver. (For backwards compatibility, the property driverName is also recognized.) |
+|  driverClassName (REQUIRED) | JDBC Driver name (eg com.mysql.jdbc.Driver). Fully qualified Java class name of the JDBC driver to be used. |
+|  username | Database username to be passed to our JDBC driver. |
+|  password | Database password to be passed to our JDBC driver. |
+|  maxActive | The maximum number of active instances that can be allocated from this pool at the same time (default is 20). Set to -1 for no limit. |
+|  maxIdle | The maximum number of connections that can sit idle in this pool at the same time (default is 10). |
+|  minIdle | The minimum number of connections that can remain idle in the pool (default is one). |
+|  maxWait | The maximum number of milliseconds that the pool will wait (when there are no available connections) for a connection to be returned before throwing an exception (default is 10000). Set to |1 to wait indefinitely. |
+|  validationQuery | SQL query that can be used by the pool to validate connections before they are returned to the application. If *isValid* is specified as value, then isValid() method of SQL connection is used (note that it is available only in Java 6 drivers). If <strong>isClosed</strong> is specified, then isClosed() method used for a connection validation. Default is none. |
+|  validationTimeOut | The maximum number of milliseconds that system will wait when executing validation query (Default is 1000 ms). |
+|  keepAliveSQL | The sql to execute on keep-alive operations. Default is empty (disabled). |
+|  keepAliveTimeOut | The maximum number of milliseconds that system will wait when executing keep-alive query (Default is 1000 ms). |
+|  keepAlivePeriod | Execute the keepAliveSQL on all unused connection every n minutes. Default is one minute |
+|  killInactivePeriod | Kills excess unused connections every n minutes. Default is disabled (-1); |
+
 
 For example to create a DataSource object at the JNDI location java:/comp/env/jdbc/connPool, use the following command line (or config file) options:
 ```
