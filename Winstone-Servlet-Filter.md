@@ -1,5 +1,3 @@
-=Winstone Servlet Filter=
-
 ## GzipFilter
 
 A filter that checks if the request will accept a gzip encoded response, and if so wraps the response in a gzip encoding response wrapper.
