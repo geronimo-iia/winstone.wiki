@@ -25,8 +25,8 @@ You would likewise set up the other instance with reciprocal options (ie changin
 
 NOTE: There are some additional requirements on your web application for Clustering of sessions to be successful.
 
-  # You need to include the `<distributable/>` element in your web.xml file. This tells Winstone that your webapp is programmed correctly to support clustering. If this is missing, clustering will be disabled.
-  # Any objects you add to the session must implement java.io.Serializable. This is required because Winstone serializes the objects in the session over the controlPort to other nodes, and reconstructs the serialized session at the destination. If you try to put a non-serializable object into the session, Winstone will throw an exception reminding you to make all session objects serializable.
+1. You need to include the `<distributable/>` element in your web.xml file. This tells Winstone that your webapp is programmed correctly to support clustering. If this is missing, clustering will be disabled.
+2. Any objects you add to the session must implement java.io.Serializable. This is required because Winstone serializes the objects in the session over the controlPort to other nodes, and reconstructs the serialized session at the destination. If you try to put a non-serializable object into the session, Winstone will throw an exception reminding you to make all session objects serializable.
 
 ### Control port functions/protocol
 
@@ -34,11 +34,11 @@ From v0.5, the behaviour of the control port changes slightly. Due to increased 
 
 The protocol is very simple. The first byte sent to the server is a flag indicating what type of request is being issued. Beyond that the protocol varies for each request type, but the request type flag options are listed below:
 
-    * 0 (ASCII 48) = shutdown
-    * 1 (ASCII 49) = request search for a session
-    * 2 (ASCII 50) = request list of currently connected cluster nodes
-    * 3 (ASCII 51) = cluster node heartbeat
-    * 4 (ASCII 52) = request reload of web application context
+- 0 (ASCII 48) = shutdown
+- 1 (ASCII 49) = request search for a session
+- 2 (ASCII 50) = request list of currently connected cluster nodes
+- 3 (ASCII 51) = cluster node heartbeat
+- 4 (ASCII 52) = request reload of web application context
 
 Obviously, unless you're planning to write your own cluster extensions, the only two you will be interested in are the shutdown and reload options. Luckily there is a wrapper class for accessing these functions, named winstone.tools.WinstoneControl. Try the following to get a usage statement:
 ```
